@@ -55,7 +55,7 @@ void TrDatabase::insert_total(struct isr_mess*& p)							// ≤Â»Î isr_total ±Ìº«¬
 	if (0 == state)
 	{
 		memset(st_query, 0, sizeof(st_query));									// ≤Â»Î≥…π¶£¨¥¥Ω®∂‘”¶µƒ isr_00xx ±Ì
-		sprintf((char*)st_query, "CREATE TABLE isr_00%s(sap_id char(2) NOT NULL,sap_reg_ym char(4) NOT NULL,sap_mac char(16) NULL,sap_isr_id char(2) NULL,sap_isr_mac char(16) NULL,net_id char(4) NULL,sap_gps char(11) NULL,sap_register_time varchar(24) NULL,sap_com_time varchar(24) NULL,com_type char(4) NULL,port_type char(3) NULL,sap_cpu_rate char(2) NULL,sap_ram_rate char(2) NULL,PRIMARY KEY(sap_id,sap_reg_ym)) ENGINE=InnoDB;", p->isr_id);//Ω®±Ì£∫isr_00£®p->isr_id£©// ππ‘Ï¥¥Ω® isr_00xx ±Ìµƒ SQL ”Ôæ‰
+		sprintf((char*)st_query, "CREATE TABLE isr_00%s(sap_id char(2) NOT NULL,sap_reg_ym char(4) NOT NULL,sap_mac char(16) NULL,sap_isr_id char(2) NULL,sap_isr_mac char(16) NULL,net_id char(4) NULL,sap_gps char(20) NULL,sap_register_time varchar(24) NULL,sap_com_time varchar(24) NULL,com_type char(4) NULL,port_type char(3) NULL,sap_cpu_rate char(2) NULL,sap_ram_rate char(2) NULL,PRIMARY KEY(sap_id,sap_reg_ym)) ENGINE=InnoDB;", p->isr_id);//Ω®±Ì£∫isr_00£®p->isr_id£©// ππ‘Ï¥¥Ω® isr_00xx ±Ìµƒ SQL ”Ôæ‰
 
 		temp_sql = st_query;
 		std::cout << "SQL:" << temp_sql << std::endl;
@@ -212,19 +212,21 @@ void TrDatabase::insert_sap(struct SAP_DATA*& q)			//≤Â»Î06 ˝æ›∞¸µƒSAP ˝æ›
 
 void TrDatabase::sendmail(std::string Message)
 {
-	std::string from = "15608177097@163.com";
-	std::string passs = "ZMDNRMDFNZEHYNNB";//’‚¿ÔÃÊªª≥…◊‘º∫µƒ ⁄»®¬Î
-	std::string to = "1213915399@qq.com";
+	std::string from = "2223511697@qq.com";//xyj
+	std::string passs = "moumrxjyywakecch";//’‚¿ÔÃÊªª≥…◊‘º∫µƒ ⁄»®¬Î
+	std::string to = "1725115440@qq.com";//xh
 	std::string subject = "Tr Softcenter";
 	std::string strMessage = Message;
 
 
 	std::vector<std::string> vecTo; //∑¢ÀÕ¡–±Ì
-	vecTo.push_back("1213915399@qq.com");
+	vecTo.push_back("1725115440@qq.com");//xh
 
 	std::vector<std::string> ccList;
-	ccList.push_back("1598118780@qq.com");//≥≠ÀÕ¡–±Ì
-	ccList.push_back("2271780427@qq.com");
+	ccList.push_back("734003622@qq.com");//≥≠ÀÕ¡–±Ì cjy
+	ccList.push_back("1125764329@qq.com");//wb
+	ccList.push_back("2350699216@qq.com");//pzj
+	ccList.push_back("2167291772@qq.com");//zcl
 
 	std::vector<std::string> attachment;
 	/*attachment.push_back("mail.h");
@@ -250,11 +252,11 @@ void TrDatabase::ship_9001_isport(std::string Wd, std::string Jd, const char* ti
 	long long Jd_val = std::stoll(Jd);
 	if (305585489 < Wd_val && Wd_val < 305595698 && 1084123925 < Jd_val && Jd_val < 1084133666)
 	{
-		std::cout << "Ship in port!!!" << std::endl;															// »Áπ˚‘⁄÷∏∂®∑∂Œßƒ⁄£¨¥Ú”°Ã· æ–≈œ¢£∫¥¨÷ª‘⁄∏€ø⁄ƒ⁄
-		if (flag == 1)
+		std::cout << "Ship_9001 in port!!!" << std::endl;															// »Áπ˚‘⁄÷∏∂®∑∂Œßƒ⁄£¨¥Ú”°Ã· æ–≈œ¢£∫¥¨÷ª‘⁄∏€ø⁄ƒ⁄
+		if (flag_9001 == 1)
 		{
-			sendmail("Your ship is in port");
-			flag = 0;
+			sendmail("ship_9001 is in port");
+			flag_9001 = 0;
 		}
 		memset(st_query, 0, sizeof(st_query));																	// «Âø’≤È—Øª∫¥Ê
 		sprintf((char*)st_query, "INSERT INTO ship_state(time, ship) VALUE(\'%s\',\'%f\');", time, 0.0);		// ππ‘Ï≤Â»Î¥¨÷ª◊¥Ã¨±Ìµƒ SQL ≤È—Ø”Ôæ‰
@@ -270,11 +272,11 @@ void TrDatabase::ship_9001_isport(std::string Wd, std::string Jd, const char* ti
 		}
 	}
 	else {
-		std::cout << "Ship out of port!!!" << std::endl;														// »Áπ˚≤ª‘⁄÷∏∂®∑∂Œßƒ⁄£¨¥Ú”°Ã· æ–≈œ¢£∫¥¨÷ª≤ª‘⁄∏€ø⁄ƒ⁄
-		if (flag == 0)
+		std::cout << "Ship_9001 out of port!!!" << std::endl;														// »Áπ˚≤ª‘⁄÷∏∂®∑∂Œßƒ⁄£¨¥Ú”°Ã· æ–≈œ¢£∫¥¨÷ª≤ª‘⁄∏€ø⁄ƒ⁄
+		if (flag_9001 == 0)
 		{
-			sendmail("Your ship has cleared the port");
-			flag = 1;
+			sendmail("ship_9001 has cleared the port");
+			flag_9001 = 1;
 		}
 		memset(st_query, 0, sizeof(st_query));																	// «Âø’≤È—Øª∫¥Ê
 		sprintf((char*)st_query, "INSERT INTO ship_state(time, ship) VALUE(\'%s\',\'%f\');", time, 1.0);		// ππ‘Ï≤Â»Î¥¨÷ª◊¥Ã¨±Ìµƒ SQL ≤È—Ø”Ôæ‰
@@ -293,17 +295,18 @@ void TrDatabase::ship_9001_isport(std::string Wd, std::string Jd, const char* ti
 
 void TrDatabase::ship_6001_isport(std::string Wd, std::string Jd, const char* time)
 {
+	std::cout << " ship_6001_isport ??" << std::endl;
 	std::cout << "Wd: " << Wd << " " << "Jd: " << Jd << std::endl;											// ¥Ú”°¥´»Îµƒæ≠∂»∫ÕŒ≥∂»
 
 	long long Wd_val = std::stoll(Wd);						//****************
 	long long Jd_val = std::stoll(Jd);
 	if (305585489 < Wd_val && Wd_val < 305595698 && 1084123925 < Jd_val && Jd_val < 1084133666)
 	{
-		std::cout << "Ship in port!!!" << std::endl;															// »Áπ˚‘⁄÷∏∂®∑∂Œßƒ⁄£¨¥Ú”°Ã· æ–≈œ¢£∫¥¨÷ª‘⁄∏€ø⁄ƒ⁄
-		if (flag == 1)
+		std::cout << " Ship_6001 in port!!!" << std::endl;												// »Áπ˚‘⁄÷∏∂®∑∂Œßƒ⁄£¨¥Ú”°Ã· æ–≈œ¢£∫¥¨÷ª‘⁄∏€ø⁄ƒ⁄
+		if (flag_6001 == 1)
 		{
-			sendmail("Your ship is in port");
-			flag = 0;
+			sendmail("ship_6001 is in port");
+			flag_6001 = 0;
 		}
 		memset(st_query, 0, sizeof(st_query));																	// «Âø’≤È—Øª∫¥Ê
 		sprintf((char*)st_query, "INSERT INTO ship_6001_state(time, ship) VALUE(\'%s\',\'%f\');", time, 0.0);		// ππ‘Ï≤Â»Î¥¨÷ª◊¥Ã¨±Ìµƒ SQL ≤È—Ø”Ôæ‰
@@ -319,11 +322,11 @@ void TrDatabase::ship_6001_isport(std::string Wd, std::string Jd, const char* ti
 		}
 	}
 	else {
-		std::cout << "Ship out of port!!!" << std::endl;														// »Áπ˚≤ª‘⁄÷∏∂®∑∂Œßƒ⁄£¨¥Ú”°Ã· æ–≈œ¢£∫¥¨÷ª≤ª‘⁄∏€ø⁄ƒ⁄
-		if (flag == 0)
+		std::cout << "Ship_6001 out of port!!!" << std::endl;														// »Áπ˚≤ª‘⁄÷∏∂®∑∂Œßƒ⁄£¨¥Ú”°Ã· æ–≈œ¢£∫¥¨÷ª≤ª‘⁄∏€ø⁄ƒ⁄
+		if (flag_6001 == 0)
 		{
-			sendmail("Your ship has cleared the port");
-			flag = 1;
+			sendmail("ship_6001 has cleared the port");
+			flag_6001 = 1;
 		}
 		memset(st_query, 0, sizeof(st_query));																	// «Âø’≤È—Øª∫¥Ê
 		sprintf((char*)st_query, "INSERT INTO ship_6001_state(time, ship) VALUE(\'%s\',\'%f\');", time, 1.0);		// ππ‘Ï≤Â»Î¥¨÷ª◊¥Ã¨±Ìµƒ SQL ≤È—Ø”Ôæ‰
@@ -439,10 +442,12 @@ void TrDatabase::handle_05(struct sap_mess*& sap_mess_reg)
 
 void TrDatabase::handle_06(struct SAP_DATA*& sap_data)
 {
+	std::cout << "	\033[1;33m<<<< handle_06->DataBase  start>>>>\033[0m" << std::endl;//º”¥÷ª∆…´Œƒ±æ
 	memset(st_query, 0, sizeof(st_query));
 	sprintf((char*)st_query, "SELECT * FROM isr_total WHERE isr_id = \'%s\';", sap_data->air_isr_id);
 	state = mysql_query(&db_g2020, st_query);
 	temp_sql = st_query;
+	std::cout << "SQL:" << temp_sql << std::endl;
 	if (0 == state)
 	{
 		res = mysql_use_result(&db_g2020);
@@ -643,7 +648,7 @@ void TrDatabase::handle_06(struct SAP_DATA*& sap_data)
 			init_db();
 		}
 	}
-
+	std::cout << "	\033[1;33m<<<< handle_06->DataBase  end>>>>\033[0m" << std::endl;//º”¥÷ª∆…´Œƒ±æ
 }
 
 void TrDatabase::handle_33(struct sap_data_33*& sap_data)

@@ -8,11 +8,12 @@
 #include "mail.h"
 #include "../Base/Log.h"
 #define MYSQL_IP  "127.0.0.1"    	   	   // 数据库IP
-#define MYSQL_PWD "Tr708708708"            // 数据库密码(阿里云服务器)
-//#define MYSQL_PWD "f166ad5626"            // 数据库密码(本地服务器)
-#define MYSQL_USER "Ship_DB" 			   // 数据库账号
-#define MYSQL_NAME "ship_db"      		   // 数据库名称(阿里云服务器)
-//#define MYSQL_NAME "Ship_DB"      		   // 数据库名称(本地服务器)
+//#define MYSQL_PWD "1111111"            // 数据库密码(阿里云服务器)
+#define MYSQL_PWD "ship6001-111"            // 数据库密码(本地服务器)
+//#define MYSQL_USER "Ship_DB" 			   // 数据库账号(阿里云服务器)
+#define MYSQL_USER "ship_6001" 			   // 数据库账号(本地服务器)
+//#define MYSQL_NAME "ship_db"      		   // 数据库名称(阿里云服务器)
+#define MYSQL_NAME "ship_db"      		   // 数据库名称(本地服务器)
 
 class TrDatabase
 {
@@ -39,7 +40,8 @@ private:
 private:
 	int state;
 	char st_query[4096] = {};
-	int flag = 0;
+	int flag_9001 = 0;
+	int flag_6001 = 0;
 	std::string temp_sql;
 	MYSQL db_g2020;
 	MYSQL* connection;

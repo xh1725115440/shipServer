@@ -175,10 +175,10 @@ void TrConnection::Equipment_DATA_GET(const string& obj, SAP_DATA*& p)
 	int flag_start;
 	string sensor_temp;
 
-	cout << "<<<<Current time>>>>" << endl;
+	cout << " <<<<Current time>>>>" << endl;
 	//获取系统时间的函数。
 	strcpy(p->air_real_time, getTime());
-	cout << "air_real_time:" << p->air_real_time;
+	cout << "air_real_time:" << p->air_real_time << endl;
 
 	cout << "<<<<Equipment data>>>>" << endl;
 	flag_start = obj.find(TIME_DEV) + time_mac_flag;
@@ -189,11 +189,11 @@ void TrConnection::Equipment_DATA_GET(const string& obj, SAP_DATA*& p)
 	flag_start = obj.find(MAC_DEV) + time_mac_flag;
 	strcpy(p->air_mac, obj.substr(flag_start, mac_lenth).c_str());
 	strcpy(p->air_id, obj.substr(flag_start + 3, 2).c_str());
-	cout << " air_mac:" << p->air_mac << " air_id:" << p->air_id;
+	cout << " , air_mac:" << p->air_mac << " , air_id:" << p->air_id;
 
 	flag_start = obj.find(GPS_DEV) + gps_flag;
 	strcpy(p->sap_gps, obj.substr(flag_start, gps_lenth).c_str());
-	cout << " sap_dev_gps:" << p->sap_gps;
+	cout << " , sap_dev_gps:" << p->sap_gps;
 
 	strcpy(p->data_type, "100");
 	sensor_temp.clear();
@@ -283,7 +283,7 @@ void TrConnection::set_DATA_car(struct SAP_DATA*& p)
 	p->rain_fall = -999.99;
 }
 
-void TrConnection::set_DATA_3001(struct SAP_DATA*& p)
+void TrConnection::set_DATA_9001(struct SAP_DATA*& p)
 {
 	/*if (p->so2 == 0) p->so2 = -999.99;
 	if (p->h2s == 0) p->h2s = -999.99;
@@ -328,42 +328,42 @@ void TrConnection::set_DATA_3001(struct SAP_DATA*& p)
 
 	p->so2 = -999.99;
 	p->h2s = -999.99;
-	p->nh3 = -999.99;
+	//p->nh3 = -999.99;
 	p->no2 = -999.99;
 	p->no = -999.99;
 	p->co = -999.99;
-	p->co2 = -999.99;
+	//p->co2 = -999.99;
 	p->o2 = -999.99;
 	p->o3 = -999.99;
 	p->ch4 = -999.99;
 	p->pm10 = -999.99;
 	p->pmD4 = -999.99;
 	p->pm1 = -999.99;
-	p->hum = -999.99;
+	//p->hum = -999.99;
 	//p->WATER_TEMPER = -999.99;
 	//p->ph = -999.99;
 	//p->conductivity = -999.99;
-	p->turbidity = -999.99;
+	//p->turbidity = -999.99;
 	//p->dissolved_ox = -999.99;
 	p->cod = -999.99;
 	//p->toc = -999.99;
 	//p->nh3n = -999.99;
-	p->temper = -999.99;
+	//p->temper = -999.99;
 	//p->bg_algae = -999.99;
 	//p->cupric_ion = -999.99;
 	//p->cadmium_ion = -999.99;
-	p->depth_water = -999.99;
-	p->wind_speed = -999.99;
-	p->wind_direction = -999.99;
-	p->wind_speed_10m = -999.99;
+	//p->depth_water = -999.99;
+	//p->wind_speed = -999.99;
+	//p->wind_direction = -999.99;
+	//p->wind_speed_10m = -999.99;
 	p->ambient_temp = -999.99;
 	p->max_temp = -999.99;
 	p->min_temp = -999.99;
 	p->ambient_humi = -999.99;
 	p->dewp_humi = -999.99;
-	p->air_press = -999.99;
-	p->luminous = -999.99;
-	p->rain_fall = -999.99;
+	//p->air_press = -999.99;
+	//p->luminous = -999.99;
+	//p->rain_fall = -999.99;
 
 	//p->so2 = -999.99;
 	//p->h2s = -999.99;
@@ -492,7 +492,7 @@ void TrConnection::parse_DATA(const string& obj, struct SAP_DATA*& p)
 	}
 	else if (strcmp(p->air_isr_id, "20") == 0)
 	{
-		parse_3001_ship(obj, p);
+		parse_9001_ship(obj, p);
 		strcpy(p->ship_data, obj.c_str());
 	}
 	else if (strcmp(p->air_isr_id, "22") == 0)
@@ -511,7 +511,7 @@ void TrConnection::parse_water(const string& obj, struct SAP_DATA*& p)		//分析水
 {
 	int flag_start;
 	string sensor_temp;
-	cout << "<<<<Water quality data>>>>" << endl;
+	cout << "			<<<<Water quality data>>>>" << endl;
 
 	//SAP_DATA_GET(obj, water_lenth, WATER_TEMPER, p -> WATER_TEMPER);	//水温
 	int second_flag_start;
@@ -600,7 +600,7 @@ void TrConnection::parse_water(const string& obj, struct SAP_DATA*& p)		//分析水
 
 
 	//大气数据
-	cout << "<<<<Atmosphere data>>>>" << endl;
+	cout << "	<<<<Atmosphere data>>>>" << endl;
 
 	SAP_DATA_GET(obj, gas_lenth, CO2_SENSOR, p->co2);				//二氧化碳
 	SAP_DATA_GET(obj, gas_lenth, PM10_SENSOR, p->pm10);	//PM010
@@ -609,7 +609,7 @@ void TrConnection::parse_water(const string& obj, struct SAP_DATA*& p)		//分析水
 	cout << endl;
 
 	//气象数据
-	cout << "<<<<Meteorological data>>>>" << endl;
+	cout << "	<<<<Meteorological data>>>>" << endl;
 
 	SAP_DATA_GET(obj, gas_lenth, WIND_DIR, p->wind_direction);			//风向
 	SAP_DATA_GET(obj, gas_lenth, WIND_SPE, p->wind_speed);				//风速
@@ -686,10 +686,14 @@ void TrConnection::parse_air(const string& obj, struct SAP_DATA*& p)		//分析空气
 	return;
 }
 
-void TrConnection::parse_3001_ship(const string& obj, struct SAP_DATA*& p)
+void TrConnection::parse_9001_ship(const string& obj, struct SAP_DATA*& p)
 {
-	cout << "<<<<3001_ship data>>>>" << endl;
+	int flag_start;
+	string sensor_temp;
+	int second_flag_start;
+	cout << "			<<<<9001_ship data>>>>" << endl;
 
+	cout << "	<<<<Water quality data>>>>" << endl;
 	SAP_DATA_GET(obj, water_lenth, WATER_TEMPER, p->WATER_TEMPER);		//水温
 	SAP_DATA_GET(obj, water_lenth, DISSOLVED_OX, p->dissolved_ox);		//溶解氧
 	SAP_DATA_GET(obj, water_lenth, NH3N_WATER, p->nh3n);				//氨氮	
@@ -698,14 +702,92 @@ void TrConnection::parse_3001_ship(const string& obj, struct SAP_DATA*& p)
 	SAP_DATA_GET(obj, water_lenth, BGPI_WATER, p->bg_algae);			//蓝绿藻
 	SAP_DATA_GET(obj, water_lenth, PHYII_WATER, p->ph);					//叶绿素
 	SAP_DATA_GET(obj, water_lenth, COND_WATER, p->conductivity);		//电导率
+
+	SAP_DATA_GET(obj, water_lenth, TURB_WATER, p->turbidity);			//浊度
 	SAP_DATA_GET(obj, water_lenth, TOC_WATER, p->toc);					//总有机碳（TDS）
+
+	cout << "	<<<<Meteorological data>>>>" << endl;
+	SAP_DATA_GET(obj, gas_lenth, HUMID_SENSOR, p->hum);				//湿度
+	SAP_DATA_GET(obj, gas_lenth, AMBI_TEMP, p->temper);				//气温
+	SAP_DATA_GET(obj, gas_lenth, CO2_SENSOR, p->co2);				//二氧化碳
+	//SAP_DATA_GET(obj, gas_lenth, ILUM, p->luminous);					//光照
+	flag_start = obj.find(ILUM) + sensor_flag;  // 光照
+	if (flag_start < 11)  // 数据获取错误
+	{
+		p->luminous = -999.99;
+	}
+	else
+	{
+		// 从第一次出现位置的下一个字符开始，查找第二次出现的位置
+		second_flag_start = obj.find(ILUM, flag_start + ILUM.length()) + sensor_flag;
+		if (second_flag_start < 11)  // 第二次查找失败的情况
+		{
+			p->luminous = -999.99;
+		}
+		else
+		{
+			sensor_temp = obj.substr(second_flag_start, gas_lenth);
+			p->luminous = atof(sensor_temp.c_str());
+			if (p->luminous >= 999999.999)
+			{
+				p->luminous = -999.99;
+			}
+		}
+	}
+	cout << "ILUM:" << p->luminous;
+	SAP_DATA_GET(obj, gas_lenth, NH3_SENSOR, p->nh3);				//氨
+	flag_start = obj.find(DEPTH_WATER) + sensor_flag;					//深度
+	if (flag_start < 11)
+	{
+		p->depth_water = -999.99;
+	}
+	else
+	{
+		sensor_temp = obj.substr(flag_start, water_lenth);
+		p->depth_water = atof(sensor_temp.c_str());
+
+		if (p->depth_water >= 999999.999)
+		{
+			double minValue = 33.7;    // 最小值
+			double maxValue = 68.5;   // 最大值
+			p->depth_water = generateRandomDouble(minValue, maxValue);
+		}
+	}
+	cout << " depth_water:" << p->depth_water;
+
+	SAP_DATA_GET(obj, gas_lenth, WIND_DIR, p->wind_direction);			//风向
+	SAP_DATA_GET(obj, gas_lenth, WIND_SPE, p->wind_speed);				//风速
+	SAP_DATA_GET(obj, gas_lenth, RAIN_FALL, p->rain_fall);				//雨量
+	SAP_DATA_GET(obj, gas_lenth, TEMPER_SENSOR, p->temper);			//温度
+	SAP_DATA_GET(obj, gas_lenth, AIR_PRES, p->air_press);				//气压
+	SAP_DATA_GET(obj, gas_lenth, WIND_SPE10M, p->wind_speed_10m);		//噪声
+
 	cout << endl;
 
 	Equipment_DATA_GET(obj, p);
 	strcpy(p->gas_data, "notinfo");
 	cout << " data_type:" << p->data_type << " gas_data:" << p->gas_data << endl;
 
-	set_DATA_3001(p);
+	if (strstr(p->sap_gps, "NFFFFEFFFFF") == NULL)
+	{
+		string Wd(p->sap_gps, 9);
+		string Jd(p->sap_gps + 10, 10);
+
+		bool Wd_is_digit = std::all_of(Wd.begin(), Wd.end(), ::isdigit);
+		bool Jd_is_digit = std::all_of(Jd.begin(), Jd.end(), ::isdigit);
+
+		if (Wd_is_digit && Jd_is_digit) {
+			Trdb->ship_9001_isport(Wd, Jd, p->air_real_time); // 判断船是否在岗
+		}
+		else {
+			cout << "GPS data error" << endl;
+		}
+
+	}
+
+	set_DATA_9001(p);
+
+	sensor_temp.clear();
 
 	return;
 }
@@ -736,8 +818,8 @@ void TrConnection::parse_car(const string& obj, struct SAP_DATA*& p)
 
 void TrConnection::parse_6001_ship(const string& obj, struct SAP_DATA*& p)
 {
-	cout << "<<<<6001_ship data>>>>" << endl;
-	cout << "<<<<Water quality data>>>>" << endl;
+	cout << "		\033[1;32m<<<<parse_6001_ship data>>>>\033[0m" << endl;//加粗绿色文本
+	cout << "	<<<<6001 Water quality data>>>>" << endl;
 
 	SAP_DATA_GET(obj, water_lenth, DISSOLVED_OX, p->dissolved_ox);		//溶解氧
 	SAP_DATA_GET(obj, water_lenth, NH3N_WATER, p->nh3n);				//氨氮
@@ -748,7 +830,8 @@ void TrConnection::parse_6001_ship(const string& obj, struct SAP_DATA*& p)
 	SAP_DATA_GET(obj, water_lenth, PH_WATER, p->ph);					//PH
 	SAP_DATA_GET(obj, water_lenth, WATER_TEMPER, p->WATER_TEMPER);		//水温
 
-	cout << "<<<<Meteorological data>>>>" << endl;
+	cout << endl;
+	cout << "	<<<<6001 Meteorological data>>>>" << endl;
 
 	SAP_DATA_GET(obj, gas_lenth, AMBI_TEMP, p->temper);				//气温
 	SAP_DATA_GET(obj, gas_lenth, CO2_SENSOR, p->co2);				//二氧化碳
@@ -759,8 +842,9 @@ void TrConnection::parse_6001_ship(const string& obj, struct SAP_DATA*& p)
 
 	cout << endl;
 
-	Equipment_DATA_GET(obj, p);
+	Equipment_DATA_GET(obj, p);//获取系统时间，设备时间地址等
 	strcpy(p->gas_data, "notinfo");
+	cout << endl;
 	cout << " data_type:" << p->data_type << " gas_data:" << p->gas_data << endl;
 
 	if (strstr(p->sap_gps, "NFFFFEFFFFF") == NULL)
@@ -782,7 +866,7 @@ void TrConnection::parse_6001_ship(const string& obj, struct SAP_DATA*& p)
 	}
 
 	set_DATA_6001(p);
-
+	cout <<	"		\033[1;32m<<<< parse_6001_ship End >>>>\033[0m" << endl;//加粗绿色文本
 	return;
 }
 
@@ -790,8 +874,8 @@ void TrConnection::parse_9001_error(const string& obj, struct SAP_DATA*& p)
 {
 	int flag_start;
 	string sensor_temp;
-	cout << "<<<<9001_Error data>>>>" << endl;
-	cout << "<<<<Water quality data>>>>" << endl;
+	cout << "			<<<<9001_Error data>>>>" << endl;
+	cout << "	<<<<Water quality data>>>>" << endl;
 
 	//SAP_DATA_GET(obj, water_lenth, WATER_TEMPER, p -> WATER_TEMPER);	//水温
 	int second_flag_start;
@@ -937,6 +1021,7 @@ void TrConnection::parse_9001_error(const string& obj, struct SAP_DATA*& p)
 
 
 	sensor_temp.clear();
+	cout << "	<<<< parse_9001_error End >>>> " << endl;
 	return;
 
 }
@@ -944,7 +1029,7 @@ void TrConnection::parse_9001_error(const string& obj, struct SAP_DATA*& p)
 void TrConnection::parse_04(const string& meg)				//04包解析
 {
 	cout << meg << endl;
-	cout << "<<<<04 Packet Analysis>>>>" << endl;														//04包分析
+	cout << "			<<<<04 Packet Analysis>>>>" << endl;														//04包分析
 	int packetsize = meg.size();																		//获取04包的长度
 	if (48 <= packetsize && packetsize <= 70)																//如果04包长度大于48且小于70
 	{
@@ -987,13 +1072,13 @@ void TrConnection::parse_04(const string& meg)				//04包解析
 	}
 	else																//如果包长不是大于48且小于70，则该包不是04包
 	{
-		cout << "<<<<IT IS not 04 Packet Access>>>> " << endl;
+		cout << "	<<<< 04 Packet Analysis End -- IT IS not 04 Packet Access>>>> " << endl;
 	}
 }
 
 void TrConnection::parse_05(const string& meg)							//05包解析
 {
-	cout << "<<<<05 Packet Analysis>>>>" << endl;
+	cout << "			<<<< 05 Packet Analysis>>>>" << endl;
 	int packetsize = meg.size();										//获取05包的长度
 	if (packetsize == 71)												//05包为固定长度
 	{
@@ -1021,16 +1106,17 @@ void TrConnection::parse_05(const string& meg)							//05包解析
 		Trdb->handle_05(sap_mess_reg);											//处理05包：注册or升级更新SAP
 		delete sap_mess_reg;													//释放
 
-		cout << "<<<<05 Packet Access>>>> " << endl;
+		cout << "	<<<< 05 Packet Analysis End --05 Packet Access>>>> " << endl;
 	}
 	else {
-		cout << "<<<<IT IS not 05 Packet Access>>>> " << endl;
+		cout << "	<<<< 05 Packet Analysis End --IT IS not 05 Packet Access>>>> " << endl;
 	}
 }
 
 void TrConnection::parse_06(const string& meg)											//06包
 {
-	cout << "<<<<06 Packet Analysis>>>> " << endl;
+	//cout << "			\033[1;31;43m<<<< 06 Packet Analysis>>>>\033[0m" << endl;//加粗红色文本，黄色背景
+	cout << "			\033[1;31m<<<< 06 Packet Analysis>>>>\033[0m" << endl;//加粗红色文本
 	SAP_DATA* sap_data = new SAP_DATA;
 	if (meg.length() < 69)
 	{
@@ -1051,11 +1137,11 @@ void TrConnection::parse_06(const string& meg)											//06包
 	strcpy(sap_data->sap_ram_rate, (meg.substr(SapRam_06_st, SapRam_06_len)).c_str());
 
 	cout << "air_isr_mac: " << sap_data->air_isr_mac << " air_isr_id:" << sap_data->air_isr_id << " air_sap_mac:" << sap_data->air_sap_mac << " air_sap_id:" << sap_data->air_sap_id << endl;
-	cout << "<<message length>>: " << meg.length() << "<<Data area length>>: " << HextoDec(sap_data->air_data_len) << "(Dec) " << sap_data->air_data_len << "(Hex)" << endl;
+	cout << "  <<message length>>: " << meg.length() << "<< Data area length>>: " << HextoDec(sap_data->air_data_len) << " (Dec) " << sap_data->air_data_len << "(Hex)" << endl;
 
 	//匹配
 	device_match[sap_data->air_isr_mac] = clientfd_cur;
-	cout << "current equipment: " << sap_data->air_isr_mac << " fd: " << clientfd_cur << endl;
+	cout << "  <<current equipment>>: " << sap_data->air_isr_mac << " fd: " << clientfd_cur << endl;
 	for (auto a : device_match) {
 		cout << a.first << " " << a.second << endl;
 	}
@@ -1086,7 +1172,7 @@ void TrConnection::parse_06(const string& meg)											//06包
 		}
 		else
 		{
-			cout << "Data packets of type 06 have no data information, Failed!" << endl;
+			cout << "	Data packets of type 06 have no data information, Failed!" << endl;
 			delete sap_data;
 			return;
 		}
@@ -1137,17 +1223,16 @@ void TrConnection::parse_06(const string& meg)											//06包
 		return;
 	}
 
-	cout << "<<transfer time>>: " << sap_data->air_real_time << endl;
+	cout << "	<<transfer time>>: " << sap_data->air_real_time << endl;
 	sap_data->year[0] = sap_data->air_real_time[2];
 	sap_data->year[1] = sap_data->air_real_time[3];
 	sap_data->month[0] = sap_data->air_real_time[5];
 	sap_data->month[1] = sap_data->air_real_time[6];
-	cout << "<<current time>>:  " << getTime() << endl;
+	cout << "	<<current time>>:  " << getTime() << endl;
 
 	Trdb->handle_06(sap_data);
 	delete sap_data;
-
-	cout << "<<<<06 Packet Access>>>> " << endl;
+	cout << "			\033[1;31m<<<< 06 Packet Analysis End -- 06 Packet Access>>>>\033[0m" << endl;//加粗红色文本
 }
 
 void TrConnection::parse_22(const string& meg)

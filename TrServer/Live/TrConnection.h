@@ -47,13 +47,13 @@ private:
     void Equipment_DATA_GET(const string& obj, SAP_DATA*& p);
     void set_DATA_water(struct SAP_DATA*& p);
     void set_DATA_air(struct SAP_DATA*& p);
-    void set_DATA_3001(struct SAP_DATA*& p);
+    void set_DATA_9001(struct SAP_DATA*& p);
     void set_DATA_6001(struct SAP_DATA*& p);
     void set_DATA_car(struct SAP_DATA*& p);
     void parse_DATA(const string& obj, struct SAP_DATA*& p);
     void parse_water(const std::string& obj, struct SAP_DATA*& p);
     void parse_air(const std::string& obj, struct SAP_DATA*& p);
-    void parse_3001_ship(const string& obj, struct SAP_DATA*& p);
+    void parse_9001_ship(const string& obj, struct SAP_DATA*& p);
     void parse_car(const string& obj, struct SAP_DATA*& p);
     void parse_6001_ship(const string& obj, struct SAP_DATA*& p);
 	void parse_9001_error(const string& obj, struct SAP_DATA*& p);

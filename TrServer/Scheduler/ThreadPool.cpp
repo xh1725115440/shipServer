@@ -21,7 +21,7 @@ void ThreadPool::addTask(ThreadPool::Task& task)
 {    
     std::unique_lock <std::mutex> lck(mMtx);
     mTaskQueue.push(task);
-    mCon.notify_one();
+    mCon.notify_one();              //唤醒一个线程
 }
 
 void ThreadPool::loop(){
@@ -33,7 +33,6 @@ void ThreadPool::loop(){
             mCon.wait(lck); 
         }
      
-
         if(mTaskQueue.empty())
             continue;
 
@@ -58,7 +57,7 @@ void ThreadPool::cancelThreads()
     mQuit = true;
     mCon.notify_all();
     for(auto & mThread : mThreads)
-        mThread.join();
+		mThread.join();                     //阻塞线程，等待线程结束
 
     mThreads.clear();
 }

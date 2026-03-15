@@ -14,7 +14,8 @@ int main()
 	EventScheduler* scheduler = EventScheduler::createNew(EventScheduler::POLLER_EPOLL);
 	UsageEnvironment* env = UsageEnvironment::createNew(scheduler, threadPool);
 
-	Ipv4Address rtspAddr("0.0.0.0", 8888);											
+	//Ipv4Address rtspAddr("0.0.0.0", 8888);				//	41578	
+	Ipv4Address rtspAddr("0.0.0.0", 41578);				//	41578
 	TrServer* TrServer = TrServer::createNew(env, rtspAddr, Trdb);				
 	//setReadCallback(readCallback) -> TrServer::readCallback -> TrServer* handleRead -> TrConnection::createNew -> TcpConnection::createNew -> setReadCallback(readCallback) -> TcpConnection::readCallback -> addIOEvent(mClientIOEvent) -> TcpConnection::handleReadBytes() ->  TrConnection::handleReadBytes() 
 	TrServer->start();								

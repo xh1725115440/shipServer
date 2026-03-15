@@ -9,7 +9,7 @@ Thread::Thread() :
 }
 Thread::~Thread()
 {
-    if(mIsStart == true && mIsDetach == false)
+    if (mIsStart == true && mIsDetach == false)
         detach();
 }
     
